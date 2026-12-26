@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub | My Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <span>Connect<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                placeholder="Search people..."
+                onclick="window.location.href='search.html'">
+        </div>
+
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-actions">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="search.html">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+            <button id="darkModeBtn" class="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN PROFILE PAGE -->
+    <main class="profile-page">
+
+        <!-- PAGE HEADING -->
+        <div class="profile-heading">
+            <h2>My Profile</h2>
+            <p>Manage your personal information and connections.</p>
+        </div>
+
+
+        <!-- PROFILE CARD -->
+        <section class="modern-profile-card">
+
+            <!-- COVER -->
+            <div class="profile-cover">
+
+                <div class="cover-text">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Welcome to your space!</span>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE INFORMATION -->
+            <div class="profile-information">
+
+                <img id="profileImage"
+                    src="https://placehold.co/150x150"
+                    alt="Profile"
+                    class="modern-profile-image">
+
+                <div class="profile-details">
+
+                    <h2 id="profileName">Loading...</h2>
+
+                    <p id="profileEmail"></p>
+
+                    <p id="profileBio" class="profile-bio">
+                        Your bio will appear here.
+                    </p>
+
+                    <!-- FOLLOW COUNTS -->
+                    <div id="followCounts" class="profile-follow-counts"></div>
+
+                    <!-- TOTAL POST COUNT -->
+                    <div class="profile-post-count">
+                        <i class="fa-solid fa-images"></i>
+                        <span id="myPostCount">0 Posts</span>
+                    </div>                   
+
+                    <!-- EDIT PROFILE BUTTON -->
+                    <button type="button"
+                        class="edit-profile-open-btn"
+                        id="openEditProfile">
+
+                        <i class="fa-solid fa-user-pen"></i>
+                        Edit Profile
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MY POSTS -->
+        <section class="my-profile-posts">
+
+            <div class="posts-heading">
+
+                <h2>
+                    <i class="fa-solid fa-images"></i>
+                    My Posts
+                </h2>
+
+                <p>Your posts and interactions.</p>
+
+            </div>
+
+            <div id="myPostsContainer">
+                <p>Loading your posts...</p>
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- EDIT PROFILE POPUP -->
+    <div class="edit-profile-modal" id="editProfileModal">
+
+        <div class="edit-profile-card">
+
+            <!-- MODAL HEADER -->
+            <div class="edit-profile-heading">
+
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-user-pen"></i>
+                        Edit Profile
+                    </h3>
+
+                    <p>Update your personal information.</p>
+                </div>
+
+                <button type="button"
+                    class="close-modal-btn"
+                    id="closeEditProfile">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- EDIT PROFILE FORM -->
+            <form id="profileForm">
+
+                <div class="form-group">
+
+                    <label for="name">Full Name</label>
+
+                    <input type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="bio">About You</label>
+
+                    <textarea id="bio"
+                        placeholder="Write something about yourself..."></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="profile_image">Profile Image URL</label>
+
+                    <input type="text"
+                        id="profile_image"
+                        placeholder="Enter profile image URL">
+
+                </div>
+
+
+                <button type="submit" class="update-profile-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/profile.js"></script>
+    <script src="js/interaction.js"></script>
+
+
+    <!-- EDIT PROFILE MODAL SCRIPT -->
+    <script>
+
+        const editModal = document.getElementById("editProfileModal");
+
+        const openEditBtn = document.getElementById("openEditProfile");
+
+        const closeEditBtn = document.getElementById("closeEditProfile");
+
+
+        // OPEN POPUP
+        openEditBtn.addEventListener("click", function () {
+
+            editModal.classList.add("active");
+
+        });
+
+
+        // CLOSE POPUP
+        closeEditBtn.addEventListener("click", function () {
+
+            editModal.classList.remove("active");
+
+        });
+
+
+        // CLOSE WHEN CLICKING OUTSIDE
+        editModal.addEventListener("click", function (event) {
+
+            if (event.target === editModal) {
+
+                editModal.classList.remove("active");
+
+            }
+
+        });
+
+
+        // CLOSE USING ESCAPE KEY
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                editModal.classList.remove("active");
+
+            }
+
+        });
+
+
+        // LOGOUT
+        function logout() {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 <span>ConnectHub</span>.
+            All Rights Reserved.
+        </p>
+
+        <p class="footer-tagline">
+            Connect • Share • Grow Together
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

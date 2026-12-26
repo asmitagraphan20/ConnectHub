@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub | User Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="top-navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <span>Connect<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                placeholder="Search people..."
+                onclick="window.location.href='search.html'">
+        </div>
+
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="nav-actions">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="search.html">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+            <button id="darkModeBtn" class="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- USER PROFILE -->
+    <main class="public-profile-container">
+
+        <div class="public-profile-card">
+
+            <div class="public-profile-cover"></div>
+
+            <div class="public-profile-info">
+
+                <img id="otherUserImage"
+                    src="https://placehold.co/150x150?text=User"
+                    alt="User Profile Picture">
+
+                <h2 id="otherUserName">Loading profile...</h2>
+
+                <p id="otherUserBio">Please wait...</p>
+
+                <div class="public-profile-stats">
+
+                    <div>
+                        <strong id="totalPosts">0</strong>
+                        <span>Posts</span>
+                    </div>
+
+                    <div>
+                        <strong id="totalFollowers">0</strong>
+                        <span>Followers</span>
+                    </div>
+
+                    <div>
+                        <strong id="totalFollowing">0</strong>
+                        <span>Following</span>
+                    </div>
+
+                </div>
+
+                <button id="followBtn" class="follow-btn">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Follow
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- USER POSTS -->
+        <section class="public-user-posts">
+
+            <h2><i class="fa-solid fa-images"></i> Posts</h2>
+
+            <div id="userPostsContainer">
+                <p>Loading posts...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        function logout() {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <script src="js/user-profile.js"></script>
+    <script src="js/interaction.js"></script>
+
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 <span>ConnectHub</span>.
+            All Rights Reserved.
+        </p>
+
+        <p class="footer-tagline">
+            Connect • Share • Grow Together
+        </p>
+
+    </footer>
+
+</body>
+</html>

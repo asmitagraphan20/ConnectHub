@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub | Create Post</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <span>Connect<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                placeholder="Search people..."
+                onclick="window.location.href='search.html'">
+        </div>
+
+        <!-- HAMBURGER BUTTON -->
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- NAVIGATION LINKS -->
+        <div class="nav-actions">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="search.html">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+            <button id="darkModeBtn" class="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- CREATE POST PAGE -->
+    <main class="create-page">
+
+        <div class="create-page-heading">
+            <h2>Create a Post <i class="fa-solid fa-pen-to-square"></i></h2>
+            <p>Share your thoughts, experiences and moments with your community.</p>
+        </div>
+
+
+        <!-- POST EDITOR -->
+        <section class="post-editor-card">
+
+            <div class="editor-heading">
+                <div class="editor-icon">
+                    <i class="fa-solid fa-pen"></i>
+                </div>
+
+                <div>
+                    <h3>Create Something New</h3>
+                    <p>Your community is waiting to hear from you!</p>
+                </div>
+            </div>
+
+
+            <form id="postForm">
+
+                <div class="editor-field">
+
+                    <label for="content">What's on your mind?</label>
+
+                    <textarea
+                        id="content"
+                        placeholder="Write something interesting..."
+                        required></textarea>
+
+                </div>
+
+
+                <div class="editor-field">
+
+                    <label for="image">
+                        <i class="fa-solid fa-image"></i>
+                        Add Image URL (Optional)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="image"
+                        placeholder="Paste your image URL here">
+
+                </div>
+
+
+                <div class="editor-actions">
+
+                    <a href="index.html" class="cancel-post-btn">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="publish-post-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Publish Post
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="message"></p>
+
+        </section>
+
+
+        <!-- GUIDELINES -->
+        <section class="posting-tips">
+
+            <h3><i class="fa-solid fa-lightbulb"></i> Sharing Tips</h3>
+
+            <div class="tip-item">
+                <i class="fa-solid fa-heart"></i>
+                <span>Share positive and meaningful content.</span>
+            </div>
+
+            <div class="tip-item">
+                <i class="fa-solid fa-image"></i>
+                <span>Add an image to make your post more interesting.</span>
+            </div>
+
+            <div class="tip-item">
+                <i class="fa-solid fa-comments"></i>
+                <span>Encourage conversations with your community.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/posts.js"></script>
+    <script src="js/interaction.js"></script>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 <span>ConnectHub</span>.
+            All Rights Reserved.
+        </p>
+
+        <p class="footer-tagline">
+            Connect • Share • Grow Together
+        </p>
+
+    </footer>
+
+</body>
+</html>

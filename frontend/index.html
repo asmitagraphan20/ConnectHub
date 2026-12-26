@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en"> 
+    <head>     
+        <meta charset="UTF-8">     
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">     
+        
+        <title>ConnectHub | Home</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/dashboard.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    </head>
+    <body>
+
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <span>Connect<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search people..." 
+                onclick="window.location.href='search.html'">
+        </div>
+
+        <!-- HAMBURGER BUTTON -->
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>       
+
+        <div class="nav-actions">
+            <a href="index.html" class="active">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="search.html">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+            <button id="darkModeBtn" class="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+            
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="left-sidebar">
+
+            <div class="sidebar-heading">
+                <h3>Menu</h3>
+            </div>
+
+            <a href="index.html" class="sidebar-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Home Feed</span>
+            </a>
+
+            <a href="profile.html" class="sidebar-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="search.html" class="sidebar-link">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Discover People</span>
+            </a>
+
+            <a href="create-post.html" class="sidebar-link">
+                <i class="fa-solid fa-square-plus"></i>
+                <span>Create Post</span>
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <div class="community-box">
+                <i class="fa-solid fa-people-group"></i>
+                <h4>Stay Connected!</h4>
+                <p>Share your moments and connect with people.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- CENTER FEED -->
+        <section class="main-feed">
+
+            <div class="welcome-section">
+                <h2>Welcome to ConnectHub 👋</h2>
+                <p>Discover what's happening in your community.</p>
+            </div>
+
+            <!-- CREATE POST BOX -->
+            <div class="create-post-card">
+
+                <div class="create-post-top">
+                    <div class="post-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <a href="create-post.html">
+                        What's on your mind? Share something...
+                    </a>
+                </div>
+
+                <div class="create-post-bottom">
+
+                    <a href="create-post.html">
+                        <i class="fa-solid fa-image"></i>
+                        Photo / Post
+                    </a>
+
+                    <a href="create-post.html">
+                        <i class="fa-solid fa-pen"></i>
+                        Write Something
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- POSTS -->
+            <div id="postsContainer"></div>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="right-sidebar">
+
+            <div class="right-card">
+
+                <h3>Discover ConnectHub</h3>
+
+                <div class="discover-item">
+                    <div class="discover-icon purple">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+
+                    <div>
+                        <h4>Find People</h4>
+                        <p>Discover new connections.</p>
+                    </div>
+                </div>
+
+                <a href="search.html" class="discover-button">
+                    Explore Users
+                </a>
+
+            </div>
+
+
+            <div class="right-card community-card">
+
+                <h3>Our Community</h3>
+
+                <div class="community-stat">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Share your moments</span>
+                </div>
+
+                <div class="community-stat">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Start conversations</span>
+                </div>
+
+                <div class="community-stat">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>Build connections</span>
+                </div>
+
+            </div>
+
+
+            <div class="footer-text">
+                <p>ConnectHub © 2026</p>
+                <p>Connect. Share. Grow.</p>
+            </div>
+
+        </aside>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/posts.js"></script>
+
+    <script>
+        const logoutBtn = document.getElementById("logoutBtn");
+
+        logoutBtn.addEventListener("click", function () {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            window.location.href = "login.html";
+
+        });
+    </script>
+
+    <script src="js/interaction.js"></script>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollTopBtn" title="Go to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast"></div>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 <span>ConnectHub</span>.
+            All Rights Reserved.
+        </p>
+
+        <p class="footer-tagline">
+            Connect • Share • Grow Together
+        </p>
+
+    </footer>
+
+    </body> 
+</html>

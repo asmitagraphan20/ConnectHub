@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+    &#x20;   <meta charset="UTF-8">
+    &#x20;   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectHub | Discover People</title>
+
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/dashboard.css">
+        <link rel="stylesheet" href="css/responsive.css">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    </head>
+
+    <body>
+
+    
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <i class="fa-solid fa-users"></i>
+            <span>Connect<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                placeholder="Search people..."
+                onclick="window.location.href='search.html'">
+        </div>
+
+        <!-- HAMBURGER BUTTON -->
+        <button id="menuToggle" class="menu-toggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- NAVIGATION LINKS -->
+        <div class="nav-actions">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+            <a href="search.html" class="active">
+                <i class="fa-solid fa-users"></i>
+            </a>
+
+            <button id="darkModeBtn" class="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- DISCOVER PEOPLE PAGE -->
+    <main class="discover-page">
+
+        <section class="discover-heading">
+
+            <div>
+                <h2>Discover People <i class="fa-solid fa-user-group"></i></h2>
+
+                <p>Find new people and build meaningful connections.</p>
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+        <section class="discover-search-card">
+
+            <div class="discover-search-input">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search people by name..."
+                    onkeydown="if(event.key === 'Enter') searchUsers()">
+
+            </div>
+
+            <div class="discover-search-buttons">
+
+                <button onclick="searchUsers()" class="search-action-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+                <button onclick="loadUsers()" class="show-all-btn">
+                    <i class="fa-solid fa-users"></i>
+                    Show All
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- USERS SECTION -->
+        <section class="users-section">
+
+            <div class="users-section-heading">
+                <h3>People You May Know</h3>
+                <p>Explore the ConnectHub community.</p>
+            </div>
+
+            <div id="usersContainer" class="users-grid">
+                Loading users...
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/search.js"></script>
+    <script src="js/interaction.js"></script>
+
+    <script>
+        function logout() {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <!-- COPYRIGHT FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 <span>ConnectHub</span>.
+            All Rights Reserved.
+        </p>
+
+        <p class="footer-tagline">
+            Connect • Share • Grow Together
+        </p>
+
+    </footer>
+
+    </body> 
+</html>
